@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>H-Tax | Công Cụ Tính Thuế TNCN 2025 - Hoan IT</title>
+    
+    <meta name="description" content="Công cụ H-Tax tính thuế Thu nhập cá nhân (TNCN) chính xác nhất năm 2025. Tính toán lương Net, Gross, bảo hiểm và các khoản giảm trừ nhanh chóng. Phát triển bởi Hoan IT.">
+    <meta name="keywords" content="tính thuế tncn, h-tax, hoan it, công cụ tính thuế, lương net gross, thuế thu nhập cá nhân 2025">
+    <meta name="author" content="Hoan IT">
+    <meta property="og:title" content="H-Tax | Công Cụ Tính Thuế TNCN Online Chính Xác">
+    <meta property="og:description" content="Tính toán thuế TNCN nhanh chóng, chính xác theo quy định mới nhất 2025.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/0066cc/ffffff?text=H-Tax+Tool">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "H-Tax",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "VND"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Hoan IT",
+        "url": "https://hoanit.id.vn/"
+      },
+      "description": "Công cụ tính thuế TNCN online nhanh chóng và chính xác."
+    }
+    </script>
+
+    <style>
+        /* Cấu hình màu sắc */
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #004a99;
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --white: #ffffff;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Giao diện Header */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 32px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* Layout chính */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--white);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        /* Form nhập liệu */
+        .note {
+            background-color: #eef6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px; 
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px; 
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Khu vực kết quả */
+        .result-box {
+            margin-top: 25px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .summary {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #444;
+        }
+
+        .summary-item.total {
+            font-weight: 700;
+            color: var(--primary-color);
+            border-top: 1px dashed #ccc;
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 17px;
+        }
+
+        .summary-item.highlight {
+            color: #28a745;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        /* Bảng chi tiết */
+        .breakdown {
+            margin-top: 25px;
+        }
+        
+        .breakdown h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 400px;
+        }
+
+        table th, table td {
+            border: 1px solid #eee;
+            padding: 10px;
+            text-align: right;
+        }
+
+        table th {
+            background-color: #f8f9fa;
+            text-align: center;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        table td:first-child {
+            text-align: left;
+        }
+
+        /* Accordion hướng dẫn */
+        .explanation-section {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .explanation-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 0;
+            color: var(--secondary-color);
+            user-select: none;
+        }
+
+        .explanation-toggle h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+
+        .explanation-toggle.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .explanation-content {
+            display: none;
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .formula {
+            font-family: monospace;
+            background: #fff;
+            padding: 8px;
+            border: 1px dashed #ccc;
+            margin: 8px 0;
+            display: block;
+            text-align: center;
+            font-weight: bold;
+            color: #d63384;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f8f9fa;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .main-wrapper { padding: 10px; }
+            .container { padding: 20px 15px; }
+            h1 { font-size: 20px; }
+            .summary-item { font-size: 14px; }
+            .logo-img { height: 28px; }
+            .logo { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <a href="/" class="logo">
+            <img src="https://bom.so/4MfGGT" alt="H-Tax Logo" class="logo-img">
+            CÔNG CỤ TÍNH THUẾ TNCN
+        </a>
+        <div style="font-size: 0.8em; color: #666;">v2025 by <a href="https://hoanit.id.vn/" target="_blank" rel="noopener">Hoan IT</a></div>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <div class="container">
+        <h1>Tính Thuế Thu Nhập Cá Nhân</h1>
+        
+        <div class="note">
+            <strong>Giả định 2025:</strong>
+            <ul style="margin: 5px 0 0 20px; padding: 0;">
+                <li>BHXH, BHYT, BHTN: <strong>10.5%</strong></li>
+                <li>Giảm trừ bản thân: <strong>11 triệu</strong></li>
+                <li>Giảm trừ phụ thuộc: <strong>4.4 triệu</strong></li>
+            </ul>
+        </div>
+
+        <div class="form-group">
+            <label for="income">Tổng thu nhập (VND):</label>
+            <input type="text" id="income" placeholder="30.000.000" inputmode="numeric" onkeyup="formatCurrency(this)">
+        </div>
+
+        <div class="form-group">
+            <label for="dependents">Số người phụ thuộc:</label>
+            <input type="number" id="dependents" placeholder="0" inputmode="numeric" min="0" value="0">
+        </div>
+
+        <button onclick="calculateTax()">TÍNH THUẾ NGAY</button>
+
+        <div id="result" class="result-box">
+            <div class="summary">
+                <div class="summary-item">
+                    <span>Thu nhập trước thuế:</span>
+                    <span id="res-income">0</span>
+                </div>
+                <div class="summary-item">
+                    <span>(-) Bảo hiểm (10.5%):</span>
+                    <span id="res-insurance">0</span>
+                </div>
+                <div class="summary-item">
+                    <span>(-) Giảm trừ gia cảnh:</span>
+                    <span id="res-deduction">0</span>
+                </div>
+                <div class="summary-item" style="border-top: 1px solid #eee; paddingTop: 10px; fontWeight: bold">
+                    <span>(=) Thu nhập tính thuế:</span>
+                    <span id="res-taxable">0</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Thuế TNCN phải đóng:</span>
+                    <span id="res-tax">0</span>
+                </div>
+                <div class="summary-item total highlight">
+                    <span>Thực lĩnh:</span>
+                    <span id="res-net">0</span>
+                </div>
+            </div>
+
+            <div class="breakdown">
+                <h3>Chi tiết mức đóng (Triệu đồng):</h3>
+                <div class="table-wrapper">
+                    <table id="tax-table">
+                        <thead>
+                            <tr>
+                                <th>Bậc</th>
+                                <th>Chịu thuế</th>
+                                <th>%</th>
+                                <th>Tiền thuế</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation-section">
+            <div class="explanation-toggle" onclick="toggleExplanation()">
+                <h3>📖 Hướng dẫn cách tính (Click để xem)</h3>
+                <span class="arrow-icon">▼</span>
+            </div>
+            
+            <div id="explanation-content" class="explanation-content">
+                <p>Quy trình tính thuế H-Tax:</p>
+                <div class="formula">1. Thu nhập chịu thuế - Các khoản miễn</div>
+                <div class="formula">2. TNTT = TNCT - (Bảo Hiểm + Gia Cảnh)</div>
+                <div class="formula">3. Thuế = Tính theo biểu lũy tiến từng phần</div>
+                
+                <p><strong>Biểu thuế lũy tiến:</strong></p>
+                <ul style="padding-left: 20px; margin: 0;">
+                    <li><strong>Bậc 1 (5%):</strong> Đến 10 triệu.</li>
+                    <li><strong>Bậc 2 (10%):</strong> >10 đến 30 triệu.</li>
+                    <li><strong>Bậc 3 (20%):</strong> >30 đến 60 triệu.</li>
+                    <li><strong>Bậc 4 (30%):</strong> >60 đến 100 triệu.</li>
+                    <li><strong>Bậc 5 (35%):</strong> >100 triệu.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 H-Tax <a href="https://hoanit.id.vn/" target="_blank" rel="noopener">Hoan IT</a>.</p>
+</footer>
+
+<script>
+    // Các hằng số quy định (2025)
+    const PERSONAL_DEDUCTION = 11000000;
+    const DEPENDENT_DEDUCTION = 4400000; 
+    const INSURANCE_RATE = 0.105;
+
+    // Xử lý ẩn hiện hướng dẫn
+    function toggleExplanation() {
+        const content = document.getElementById('explanation-content');
+        const header = document.querySelector('.explanation-toggle');
+        
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            header.classList.remove('active');
+        } else {
+            content.style.display = "block";
+            header.classList.add('active');
+        }
+    }
+
+    // Định dạng tiền tệ
+    function formatCurrency(input) {
+        let value = input.value.replace(/\D/g, "");
+        input.value = new Intl.NumberFormat('vi-VN').format(value);
+    }
+
+    function parseCurrency(str) {
+        return parseInt(str.replace(/\./g, "")) || 0;
+    }
+
+    function formatMoney(num) {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num);
+    }
+
+    // Logic tính thuế chính
+    function calculateTax() {
+        const incomeStr = document.getElementById('income').value;
+        const dependents = parseInt(document.getElementById('dependents').value) || 0;
+        const income = parseCurrency(incomeStr);
+
+        // 1. Tính các khoản giảm trừ
+        const insurance = income * INSURANCE_RATE;
+        const familyDeduction = PERSONAL_DEDUCTION + (dependents * DEPENDENT_DEDUCTION);
+        const totalDeduction = insurance + familyDeduction;
+
+        // 2. Xác định thu nhập tính thuế
+        let taxableIncome = income - totalDeduction;
+        if (taxableIncome < 0) taxableIncome = 0;
+
+        // 3. Tính theo bậc lũy tiến
+        let totalTax = 0;
+        let remainingIncome = taxableIncome / 1000000; // Đổi sang đơn vị triệu
+        let taxDetails = [];
+        
+        const levels = [
+            { limit: 10, rate: 0.05, label: "Đến 10 tr" },
+            { limit: 20, rate: 0.10, label: "10-30 tr" }, 
+            { limit: 30, rate: 0.20, label: "30-60 tr" }, 
+            { limit: 40, rate: 0.30, label: "60-100 tr" },
+            { limit: Infinity, rate: 0.35, label: "> 100 tr" }
+        ];
+
+        for (let i = 0; i < levels.length; i++) {
+            if (remainingIncome <= 0) break;
+            let amount = Math.min(remainingIncome, levels[i].limit);
+            let tax = amount * levels[i].rate;
+            
+            taxDetails.push({ level: i + 1, label: levels[i].label, amount: amount, rate: levels[i].rate * 100, tax: tax });
+            
+            totalTax += tax;
+            remainingIncome -= amount;
+        }
+
+        let totalTaxVND = totalTax * 1000000;
+        let netIncome = income - insurance - totalTaxVND;
+
+        // 4. Cập nhật giao diện
+        document.getElementById('res-income').innerText = formatMoney(income);
+        document.getElementById('res-insurance').innerText = formatMoney(insurance);
+        document.getElementById('res-deduction').innerText = formatMoney(familyDeduction);
+        document.getElementById('res-taxable').innerText = formatMoney(taxableIncome);
+        document.getElementById('res-tax').innerText = formatMoney(totalTaxVND);
+        document.getElementById('res-net').innerText = formatMoney(netIncome);
+
+        // Render bảng chi tiết
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        
+        if (taxDetails.length === 0) {
+             tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 15px;">Chưa phải đóng thuế</td></tr>';
+        } else {
+            taxDetails.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>Bậc ${row.level}<br><small style="color:#666">${row.label}</small></td>
+                    <td>${new Intl.NumberFormat('vi-VN').format(row.amount * 1000000)}</td>
+                    <td><b>${row.rate}%</b></td>
+                    <td>${new Intl.NumberFormat('vi-VN').format(row.tax * 1000000)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        const resultBox = document.getElementById('result');
+        resultBox.style.display = 'block';
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+</script>
+
+</body>
+</html>
